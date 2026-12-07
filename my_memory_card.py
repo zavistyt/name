@@ -9,7 +9,6 @@ app = QApplication([])
 window = QWidget()
 window.setWindowTitle('Memory Card')
 
-                #1часть работы | 1 дня
 '''Интерфейс приложения Memory Card'''
 btn_OK = QPushButton('Ответить') # кнопка ответа
 lb_Question = QLabel('Какой национальности не существует?') # текст вопроса
@@ -41,8 +40,6 @@ layout_ans1.addLayout(layout_ans3) # разместили столбцы в од
 
 RadioGroupBox.setLayout(layout_ans1) # готова "панель" с вариантами ответов 
 
-#----------------------------------------------------------
-                #2часть работы | дня 1
 
 #панель результата
 AnsGroupBox = QGroupBox("Результат теста")
@@ -53,8 +50,7 @@ layout_res = QVBoxLayout()
 layout_res.addWidget(Resultinfo, alignment=(Qt.AlignLeft | Qt.AlignTop))
 layout_res.addWidget(ResultOfResult, alignment=Qt.AlignHCenter, stretch=2)
 AnsGroupBox.setLayout(layout_res)
-#----------------------------------------------------------
-                # продолжение 1+2 часть работы | 1 дня
+
 # Размещаем все виджеты в окне:
 layout_line1 = QHBoxLayout() # вопрос
 layout_line2 = QHBoxLayout() # варианты ответов или результат теста
@@ -82,11 +78,6 @@ layout_card.addLayout(layout_line3, stretch=1)
 layout_card.addStretch(1)
 layout_card.setSpacing(5) # пробелы между содержимым
 
-                # part 1 of work | day 2
-
-# ----------------------------------------------------------
-# Виджеты и макеты созданы, далее - функции:
-# ----------------------------------------------------------
 def show_result():
     RadioGroupBox.hide()
     AnsGroupBox.show()
@@ -108,8 +99,6 @@ def start_test():
         show_result()
     elif btn_OK.text() == 'Следующий вопрос':
         show_question()
-
-                #part 2 of work | day 2
     
 
 btn_OK.clicked.connect(start_test)
